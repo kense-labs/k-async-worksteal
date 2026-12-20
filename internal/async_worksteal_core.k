@@ -1,4 +1,4 @@
-namespace core;
+namespace async_worksteal_core;
 import std;
 
 fn slot_of(pos: i64) -> i64 {
