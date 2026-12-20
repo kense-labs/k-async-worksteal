@@ -1,0 +1,8 @@
+{
+  "scope": "Chase-Lev 工作窃取双端队列，本地所有者在队尾 LIFO 推入/弹出，窃取者从队头 FIFO 窃取任务，确保任务不丢失不重复。",
+  "domain": "队列任务数 0..4 下执行本地弹出与远端窃取，核对空队窃取拒绝、队头 FIFO 窃取与任务守恒。",
+  "mutant": [
+    "if dq.top >= dq.bottom",
+    "if dq.top > dq.bottom"
+  ]
+}
