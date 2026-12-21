@@ -24,4 +24,12 @@ fn main() {
             k += 1;
         }
     }
+    var src = async_worksteal::WorkDeque { .. };
+    var dst = async_worksteal::WorkDeque { .. };
+    for i in 0..4 { let _ = async_worksteal::push_local(src, 10 + i); }
+    let moved = async_worksteal::steal_batch(src, dst, 2);
+    let ex_ok = moved == 2 && async_worksteal::deque_len(src) == 2 && async_worksteal::deque_len(dst) == 2
+        && !async_worksteal::is_empty(dst) && !async_worksteal::is_full(dst);
+    async_worksteal::reset(src);
+    law(k, true, ex_ok, ex_ok && async_worksteal::is_empty(src));
 }

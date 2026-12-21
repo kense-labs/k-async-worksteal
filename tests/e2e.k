@@ -19,5 +19,13 @@ fn main() {
     // 03: wrap-around reuse preserves FIFO steal
     for i in 1..6 { assert(async_worksteal::push_local(dq, i * 100) == 0); }
     assert(async_worksteal::steal_work(dq, t) == 0 && t == 100);
+
+    // 04: deque_len, is_empty, is_full, steal_batch, reset
+    var dst = async_worksteal::WorkDeque { .. };
+    assert(async_worksteal::deque_len(dq) == 4 && !async_worksteal::is_empty(dq) && !async_worksteal::is_full(dq));
+    assert(async_worksteal::steal_batch(dq, dst, 2) == 2 && async_worksteal::deque_len(dq) == 2 && async_worksteal::deque_len(dst) == 2);
+    assert(async_worksteal::steal_work(dst, t) == 0 && t == 200);
+    async_worksteal::reset(dq);
+    assert(async_worksteal::is_empty(dq) && async_worksteal::deque_len(dq) == 0);
     print("E2E OK");
 }

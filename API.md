@@ -3,8 +3,15 @@
 建议导入名为 `async_worksteal`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-steal_work(input, options) -> Result
-worksteal_diagnostic(error) -> Diagnostic
+push_local(dq: WorkDeque&, task_id: i64) -> i64
+pop_local(dq: WorkDeque&, task_id: i64&) -> i64
+steal_work(dq: WorkDeque&, task_id: i64&) -> i64
+steal_batch(src: WorkDeque&, dst: WorkDeque&, max_items: i64) -> i64
+deque_len(dq: WorkDeque&) -> i64
+is_empty(dq: WorkDeque&) -> bool
+is_full(dq: WorkDeque&) -> bool
+reset(dq: WorkDeque&)
+worksteal_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

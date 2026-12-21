@@ -2,6 +2,11 @@
 
 All notable changes to `k-async-worksteal` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `steal_batch`, `deque_len`, `is_empty`, `is_full`, and `reset` to `async_worksteal`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

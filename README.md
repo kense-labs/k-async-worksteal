@@ -32,7 +32,7 @@ Import the root module in your K source file:
 import async_worksteal;
 ```
 
-See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering `push_local`, `pop_local`, `steal_work`, `steal_batch`, `deque_len`, `is_empty`, `is_full`, and `reset`.
 
 ## Verification & Quality Gates
 
