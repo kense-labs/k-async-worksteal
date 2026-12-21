@@ -8,20 +8,20 @@ struct WorkDeque {
     tasks:  i64[16] = [0; 16],
 }
 
-fn worksteal_diagnostic(rc: i64) -> const u8[:] {
+inline fn worksteal_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "work deque full"; }
     return "work deque empty";
 }
 
-fn push_local(dq: WorkDeque&, task_id: i64) -> i64 {
+inline fn push_local(dq: WorkDeque&, task_id: i64) -> i64 {
     if dq.bottom - dq.top >= 16 { return 1; }
     dq.tasks[async_worksteal_core::slot_of(dq.bottom)] = task_id;
     dq.bottom += 1;
     return 0;
 }
 
-fn pop_local(dq: WorkDeque&, task_id: i64&) -> i64 {
+inline fn pop_local(dq: WorkDeque&, task_id: i64&) -> i64 {
     task_id = 0;
     if dq.bottom <= dq.top { return 2; }
     dq.bottom -= 1;
@@ -29,7 +29,7 @@ fn pop_local(dq: WorkDeque&, task_id: i64&) -> i64 {
     return 0;
 }
 
-fn steal_work(dq: WorkDeque&, task_id: i64&) -> i64 {
+inline fn steal_work(dq: WorkDeque&, task_id: i64&) -> i64 {
     task_id = 0;
     if dq.top >= dq.bottom {
         return 2;
