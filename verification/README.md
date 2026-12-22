@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a11d4f63e0bbb357e3c684151f411557a1a655ea`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2b8de68478012473c32e9bbb54c20bdfdaec1922`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Chase-Lev 工作窃取双端队列，本地所有者在队尾 LIFO 推入/弹出，窃取者从队头 FIFO 窃取任务，确保任务不丢失不重复。
-- [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 16 个，为假的有 4 个。
+- [独立判据及枚举](model.k) 生成 21 个观察值，期望为真的有 17 个，为假的有 4 个。
 - 输入边界为队列任务数 0..4 下执行本地弹出与远端窃取，核对空队窃取拒绝、队头 FIFO 窃取与任务守恒。
-- 契约文件 SHA-256 为 `f31cc76bc67a5e121d69ed5f8ee61c70a1da011bc39cae7fd247cc9f55cc1c0c`。
+- 契约文件 SHA-256 为 `6cdcb7f6e18e16e1e24ab1b6fda6a1e78f73b1f150e6faee16cd907369aa2158`。
 
 ## 结果
 
 ```text
-states: 39 generated, 20 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=19 Evaluate=19
-VERDICT: PASS
 states: 41 generated, 21 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=20 Evaluate=20
+VERDICT: PASS
+states: 43 generated, 22 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=21 Evaluate=21
 VERDICT: PASS
 ```
 
