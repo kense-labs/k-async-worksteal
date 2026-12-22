@@ -4,5 +4,12 @@
   "mutant": [
     "if dq.top >= dq.bottom",
     "if dq.top > dq.bottom"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 21,
+    "prefix": 20,
+    "previousFull": 20,
+    "previousSource": "a11d4f63e0bbb357e3c684151f411557a1a655ea",
+    "preservedRowsSha256": "73836be676f0017b712bccfd295da369161cffb2462c2c7d8a3a02189be4543d"
+  }
 }
